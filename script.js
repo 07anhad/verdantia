@@ -4,9 +4,9 @@
 // SETUP INSTRUCTIONS:
 // 1. Create a free account at https://www.emailjs.com
 // 2. Add an Email Service (Gmail, Outlook, etc.)
-// 3. Create an Email Template with these variables:
+// 3. Create an Email Template with these variables:s
 //      {{from_name}}, {{from_email}}, {{interest}}, {{message}}
-//    Set the "To Email" in the template to: anhadparashar07@gmail.com
+//    Set the "To Email" in the template to: swatidunga@gmail.com
 // 4. Go to Account > API Keys and copy your Public Key
 // 5. Replace the values below with your actual IDs
 
@@ -347,7 +347,7 @@ async function handleContactForm(e) {
     from_email: document.getElementById('fromEmail').value,
     interest:   document.getElementById('interest').value || 'Not specified',
     message:    document.getElementById('message').value,
-    to_email:   'anhadparashar07@gmail.com'
+    to_email:   'swatidunga@gmail.com'
   };
 
   try {
