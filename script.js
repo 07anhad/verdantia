@@ -6,7 +6,7 @@
 // 2. Add an Email Service (Gmail, Outlook, etc.)
 // 3. Create an Email Template with these variables:
 //      {{from_name}}, {{from_email}}, {{interest}}, {{message}}
-//    Set the "To Email" in the template to: swatidunga@gmail.com
+//    Set the "To Email" in the template to: anhadparashar07@gmail.com
 // 4. Go to Account > API Keys and copy your Public Key
 // 5. Replace the values below with your actual IDs
 
@@ -47,9 +47,6 @@ function addToCart(name, price, emoji) {
   const sidebar = document.getElementById('cartSidebar');
   if (!sidebar.classList.contains('open')) {
     toggleCart();
-    setTimeout(() => {
-      if (sidebar.classList.contains('open')) toggleCart();
-    }, 2000);
   }
 }
 
@@ -126,6 +123,8 @@ function showToast(msg) {
 // ── Navbar Scroll ────────────────────────────────────────────
 window.addEventListener('scroll', () => {
   const nav = document.getElementById('navbar');
+  const mobileOpen = document.querySelector('.nav-links.mobile-open');
+  if (mobileOpen) return;
   nav.classList.toggle('scrolled', window.scrollY > 60);
 });
 
@@ -348,7 +347,7 @@ async function handleContactForm(e) {
     from_email: document.getElementById('fromEmail').value,
     interest:   document.getElementById('interest').value || 'Not specified',
     message:    document.getElementById('message').value,
-    to_email:   'swatidunga@gmail.com'
+    to_email:   'anhadparashar07@gmail.com'
   };
 
   try {

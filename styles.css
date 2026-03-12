@@ -1268,11 +1268,11 @@ input, select, textarea {
     justify-content: center;
     align-items: center;
     gap: 2.5rem;
-    z-index: 99;
+    z-index: 101;
   }
   .nav-links.mobile-open a { font-size: 1.5rem; }
-  .hamburger { display: flex; z-index: 100; }
-  .cart-btn { z-index: 100; }
+  .hamburger { display: flex; z-index: 102; }
+  .cart-btn { z-index: 102; }
 
   .hero {
     grid-template-columns: 1fr;
