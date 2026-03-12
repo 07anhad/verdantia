@@ -438,6 +438,16 @@ input, select, textarea {
   color: var(--forest);
   letter-spacing: 0.1em;
 }
+.hero-logo-img {
+  width: 95%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  margin: 0.8rem auto 0.8rem;
+  box-shadow: 0 4px 24px rgba(26, 58, 42, 0.15);
+}
 
 .scroll-indicator {
   position: absolute;
@@ -731,6 +741,28 @@ input, select, textarea {
   object-fit: cover;
   display: block;
   transition: transform 0.6s ease;
+}
+
+/* Portrait images: show full image centered with blurred bg */
+.slide-media {
+  position: relative;
+}
+.slide-media .portrait-img {
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+.slide-media:has(.portrait-img)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--portrait-bg);
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.6) saturate(1.2);
+  transform: scale(1.1);
+  z-index: 0;
 }
 .carousel-slide:hover .slide-media img,
 .carousel-slide:hover .slide-media video {
