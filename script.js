@@ -6,13 +6,13 @@
 // 2. Add an Email Service (Gmail, Outlook, etc.)
 // 3. Create an Email Template with these variables:
 //      {{from_name}}, {{from_email}}, {{interest}}, {{message}}
-//    Set the "To Email" in the template to: anhadparashar07@gmail.com
+//    Set the "To Email" in the template to: swatidunga@gmail.com
 // 4. Go to Account > API Keys and copy your Public Key
 // 5. Replace the values below with your actual IDs
 
-const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';   // e.g. 'abc123XYZ'
-const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';   // e.g. 'service_xxxxxx'
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // e.g. 'template_xxxxxx'
+const EMAILJS_PUBLIC_KEY  = 'c6WPZupCcyI2EhCal';
+const EMAILJS_SERVICE_ID  = 'service_huf9txp';
+const EMAILJS_TEMPLATE_ID = 'template_eibv08y';
 
 // Initialize EmailJS
 (function () {
@@ -307,6 +307,32 @@ document.addEventListener('keydown', (e) => {
 });
 
 
+// ── Animated Impact Numbers ───────────────────────────────────
+function animateNumber(el, target) {
+  const duration = 2000;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current);
+    if (current >= target) clearInterval(timer);
+  }, 16);
+}
+
+const numObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10);
+      animateNumber(el, target);
+      numObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.impact-num').forEach(el => numObserver.observe(el));
+
+
 // ── Contact Form with EmailJS ─────────────────────────────────
 async function handleContactForm(e) {
   e.preventDefault();
@@ -322,25 +348,22 @@ async function handleContactForm(e) {
     from_email: document.getElementById('fromEmail').value,
     interest:   document.getElementById('interest').value || 'Not specified',
     message:    document.getElementById('message').value,
-    to_email:   'anhadparashar07@gmail.com'
+    to_email:   'swatidunga@gmail.com'
   };
 
   try {
     if (typeof emailjs === 'undefined') {
-      throw new Error('EmailJS not loaded');
+      throw new Error('EmailJS SDK not loaded. Please check your internet connection.');
+    }
+    if (EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY') {
+      throw new Error('EmailJS is not configured yet. Please add your Service ID, Template ID and Public Key in script.js.');
     }
     await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
     showToast('🌱 Message sent! We\'ll get back to you soon.');
     form.reset();
   } catch (err) {
     console.error('EmailJS error:', err);
-    // Fallback: open mail client
-    const subject = encodeURIComponent(`Verdantia Enquiry from ${templateParams.from_name}`);
-    const body = encodeURIComponent(
-      `Name: ${templateParams.from_name}\nEmail: ${templateParams.from_email}\nInterest: ${templateParams.interest}\n\n${templateParams.message}`
-    );
-    window.location.href = `mailto:anhadparashar07@gmail.com?subject=${subject}&body=${body}`;
-    showToast('📧 Opening your mail app…');
+    showToast('❌ ' + (err.message || 'Could not send message. Please try again.'));
   } finally {
     btn.disabled = false;
     btn.textContent = 'Send Message 🌱';
