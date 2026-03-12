@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdantia – Sowing Seeds of Sustainability</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+  <!-- Floating leaves background -->
+  <div class="leaves-bg" aria-hidden="true">
+    <span class="leaf l1">🌿</span>
+    <span class="leaf l2">🍃</span>
+    <span class="leaf l3">🌱</span>
+    <span class="leaf l4">🍃</span>
+    <span class="leaf l5">🌿</span>
+    <span class="leaf l6">🌱</span>
+  </div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Green Cart</h3>
+      <button class="cart-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Your cart is empty.<br/>Start sowing seeds of change 🌱</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        Total: <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn-checkout">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">VERDANTIA</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="cart-btn" onclick="toggleCart()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-tagline reveal">Sowing Seeds of Sustainability</p>
+      <h1 class="hero-title reveal delay-1">VERDANTIA</h1>
+      <p class="hero-sub reveal delay-2">Where waste is reimagined into handcrafted products<br/>that enrich both the environment and the communities we serve.</p>
+      <div class="hero-cta reveal delay-3">
+        <a href="#products" class="btn-primary">Explore Products</a>
+        <a href="#story" class="btn-ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-circle-outer">
+        <div class="hero-circle-inner">
+          <div class="hero-img-placeholder">
+            <span class="big-leaf">🌿</span>
+            <p>Verdantia</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- VISION & MISSION -->
+  <section class="about-section" id="about">
+    <div class="section-label reveal">Who We Are</div>
+    <div class="about-grid">
+      <div class="about-card reveal delay-1">
+        <div class="about-icon">🌱</div>
+        <h3>Vision</h3>
+        <p>"To cultivate a sustainable future where waste is reimagined into handcrafted products that enrich both the environment and the communities we serve."</p>
+      </div>
+      <div class="about-divider"></div>
+      <div class="about-card reveal delay-2">
+        <div class="about-icon">🤲</div>
+        <h3>Mission</h3>
+        <p>"Beej Craft is dedicated to fostering eco-conscious living through innovative waste management solutions, offering premium nursery plants and thoughtfully crafted products that inspire environmental responsibility and stewardship."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="products">
+    <div class="section-label reveal">What We Offer</div>
+    <h2 class="section-title reveal delay-1">Curated for the<br/><em>Eco-Conscious Soul</em></h2>
+    <p class="section-sub reveal delay-2">Verdantia symbolizes the fusion of nature and innovation, where every seed we sow blossoms into a sustainable future crafted with eco-conscious precision.</p>
+
+    <div class="products-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card reveal delay-1">
+        <div class="product-img">
+          <span class="product-emoji">🪴</span>
+          <div class="product-badge">Premium</div>
+        </div>
+        <div class="product-info">
+          <h4>Premium Plants</h4>
+          <p>Choose from a variety of vibrant plants that not only beautify your space but also promote a healthier environment.</p>
+          <div class="product-meta">
+            <span class="product-price">₹299 onwards</span>
+            <div class="product-actions">
+              <button class="btn-cart" onclick="addToCart('Premium Plant', 299, '🪴')">Add to Cart</button>
+              <a href="#contact" class="btn-link">Contact →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card reveal delay-2">
+        <div class="product-img">
+          <span class="product-emoji">🧺</span>
+          <div class="product-badge">Handcrafted</div>
+        </div>
+        <div class="product-info">
+          <h4>Handcrafted Products</h4>
+          <p>Discover unique, handcrafted items made from repurposed materials, designed to inspire sustainable living and creativity.</p>
+          <div class="product-meta">
+            <span class="product-price">₹199 onwards</span>
+            <div class="product-actions">
+              <button class="btn-cart" onclick="addToCart('Handcrafted Product', 199, '🧺')">Add to Cart</button>
+              <a href="#contact" class="btn-link">Contact →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card reveal delay-3">
+        <div class="product-img">
+          <span class="product-emoji">✏️</span>
+          <div class="product-badge">Bestseller</div>
+        </div>
+        <div class="product-info">
+          <h4>Seed Stationery</h4>
+          <p>Write your story and plant a future! Our seed embedded papers and pencils let you create today and grow tomorrow — a perfect blend of creativity and sustainability.</p>
+          <div class="product-meta">
+            <span class="product-price">₹149 onwards</span>
+            <div class="product-actions">
+              <button class="btn-cart" onclick="addToCart('Seed Stationery', 149, '✏️')">Add to Cart</button>
+              <a href="#contact" class="btn-link">Contact →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card reveal delay-4">
+        <div class="product-img">
+          <span class="product-emoji">♻️</span>
+          <div class="product-badge">Impact</div>
+        </div>
+        <div class="product-info">
+          <h4>Sustainable Solutions</h4>
+          <p>Learn about our innovative approaches to waste management and eco-friendly practices that help protect our planet.</p>
+          <div class="product-meta">
+            <span class="product-price">Custom Quote</span>
+            <div class="product-actions">
+              <button class="btn-cart" onclick="addToCart('Sustainable Solution', 499, '♻️')">Add to Cart</button>
+              <a href="#about" class="btn-link">Learn More →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUOTE BAND -->
+  <section class="quote-band">
+    <div class="quote-track">
+      <span>🌿 Eco-Conscious Living &nbsp;&nbsp;•&nbsp;&nbsp; ♻️ Zero Waste Philosophy &nbsp;&nbsp;•&nbsp;&nbsp; 🌱 Grow Something Beautiful &nbsp;&nbsp;•&nbsp;&nbsp; 🤝 Community First &nbsp;&nbsp;•&nbsp;&nbsp; 🌍 Planet Over Profit &nbsp;&nbsp;•&nbsp;&nbsp; </span>
+      <span aria-hidden="true">🌿 Eco-Conscious Living &nbsp;&nbsp;•&nbsp;&nbsp; ♻️ Zero Waste Philosophy &nbsp;&nbsp;•&nbsp;&nbsp; 🌱 Grow Something Beautiful &nbsp;&nbsp;•&nbsp;&nbsp; 🤝 Community First &nbsp;&nbsp;•&nbsp;&nbsp; 🌍 Planet Over Profit &nbsp;&nbsp;•&nbsp;&nbsp; </span>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION (replaces Impact) -->
+  <section class="gallery-section" id="gallery">
+    <div class="gallery-header">
+      <div class="section-label reveal">Our Creations</div>
+      <h2 class="section-title reveal delay-1">Where Waste Becomes<br/><em>Wonder</em></h2>
+      <p class="section-sub reveal delay-2">Each piece in our collection carries a story — of hands that shaped it, earth that inspired it, and a future it helps protect. These are not just products; they are promises to the planet.</p>
+    </div>
+
+    <!-- Main Carousel -->
+    <div class="gallery-carousel reveal delay-2">
+      <div class="carousel-track" id="carouselTrack">
+
+        <!-- Slide 1 -->
+        <div class="carousel-slide">
+          <div class="slide-media">
+            <img src="images/img1.jpeg" alt="Handcrafted sustainable product by Verdantia" loading="lazy" />
+          </div>
+          <div class="slide-caption">
+            <span class="slide-num">01</span>
+            <p>Crafted with love, rooted in purpose</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-slide">
+          <div class="slide-media">
+            <img src="images/img2.jpeg" alt="Eco-friendly creation by Verdantia" loading="lazy" />
+          </div>
+          <div class="slide-caption">
+            <span class="slide-num">02</span>
+            <p>From discarded to treasured — one craft at a time</p>
+          </div>
+        </div>
+
+        <!-- Slide 3: Video -->
+        <div class="carousel-slide video-slide">
+          <div class="slide-media">
+            <video src="images/vid1.mp4" autoplay muted loop playsinline poster="images/img1.jpeg"></video>
+            <div class="video-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              Watch it come alive
+            </div>
+          </div>
+          <div class="slide-caption">
+            <span class="slide-num">✦</span>
+            <p>A pot reborn — watch the magic unfold</p>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="carousel-slide">
+          <div class="slide-media">
+            <img src="images/img3.jpeg" alt="Verdantia handmade product" loading="lazy" />
+          </div>
+          <div class="slide-caption">
+            <span class="slide-num">03</span>
+            <p>Sustainability shaped by hand, guided by heart</p>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="carousel-slide">
+          <div class="slide-media">
+            <img src="images/img4.jpeg" alt="Verdantia green product" loading="lazy" />
+          </div>
+          <div class="slide-caption">
+            <span class="slide-num">04</span>
+            <p>Beauty born from what others left behind</p>
+          </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="carousel-slide">
+          <div class="slide-media">
+            <img src="images/img5.jpeg" alt="Verdantia eco craft" loading="lazy" />
+          </div>
+          <div class="slide-caption">
+            <span class="slide-num">05</span>
+            <p>Every product, a green revolution in miniature</p>
+          </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="carousel-slide">
+          <div class="slide-media">
+            <img src="images/img6.jpeg" alt="Verdantia finished product" loading="lazy" />
+          </div>
+          <div class="slide-caption">
+            <span class="slide-num">06</span>
+            <p>Woven from waste, designed for a better world</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous slide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next slide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <!-- Dots -->
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+
+    <!-- Thumbnail Strip -->
+    <div class="gallery-thumbs reveal delay-3" id="galleryThumbs">
+      <div class="thumb active" data-index="0"><img src="images/img1.jpeg" alt="thumb 1" /></div>
+      <div class="thumb" data-index="1"><img src="images/img2.jpeg" alt="thumb 2" /></div>
+      <div class="thumb video-thumb" data-index="2">
+        <video src="images/vid1.mp4" muted playsinline></video>
+        <span class="play-icon">▶</span>
+      </div>
+      <div class="thumb" data-index="3"><img src="images/img3.jpeg" alt="thumb 3" /></div>
+      <div class="thumb" data-index="4"><img src="images/img4.jpeg" alt="thumb 4" /></div>
+      <div class="thumb" data-index="5"><img src="images/img5.jpeg" alt="thumb 5" /></div>
+      <div class="thumb" data-index="6"><img src="images/img6.jpeg" alt="thumb 6" /></div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">✕</button>
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="lightbox-content" id="lightboxContent"></div>
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+    <div class="lightbox-overlay" id="lightboxOverlay"></div>
+
+  </section>
+
+  <!-- STORY / CRAFT SECTION -->
+  <section class="craft-section">
+    <div class="craft-img-block reveal">
+      <img src="images/img2.jpeg" alt="Daya creating at Verdantia Studio" class="craft-real-img" />
+      <div class="craft-img-overlay">
+        <p class="craft-caption">Daya — crafting at Verdantia Studio</p>
+      </div>
+    </div>
+    <div class="craft-text reveal delay-2">
+      <div class="section-label">Our Craft</div>
+      <h2>We craft eco-friendly creations and vibrant plants with care at <em>Verdantia</em></h2>
+      <p>We believe every small act of sustainability plants the seeds of a better world. That's why we transform discarded waste into beautiful, living products that breathe life back into our planet.</p>
+      <p class="craft-highlight">Join us in sowing hope, one green choice at a time.</p>
+    </div>
+  </section>
+
+  <!-- STORY SECTION -->
+  <section class="story-section" id="story">
+    <div class="story-text reveal">
+      <div class="section-label">The Beginning</div>
+      <h2>Born from a<br/><em>simple idea</em></h2>
+      <p>Verdantia was born from a simple idea: waste doesn't have to end in landfills — it can start a new life.</p>
+      <p>Through seed-embedded stationery, recycled crafts, and nature's own creations, we offer sustainable alternatives that help you make a real impact.</p>
+      <p class="craft-highlight">Together, let's grow a future where creativity and sustainability thrive.</p>
+    </div>
+    <div class="story-img-block reveal delay-2">
+      <img src="images/img3.jpeg" alt="Shruti — Co-founder & Creative Head" class="story-real-img" />
+      <div class="story-img-overlay">
+        <p class="craft-caption">Shruti — Co-founder &amp; Creative Head</p>
+      </div>
+      <div class="story-badge">
+        <span>🌿</span>
+        <p>Verdantia</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="section-label reveal">Get in Touch</div>
+      <h2 class="reveal delay-1">Ready to go green<br/>with <em>Verdantia?</em></h2>
+      <p class="reveal delay-2">Whether you want to order, collaborate, or simply learn more — we'd love to hear from you.</p>
+      <form class="contact-form reveal delay-3" id="contactForm" onsubmit="handleContactForm(event)">
+        <div class="form-row">
+          <input type="text" id="fromName" name="from_name" placeholder="Your Name" required />
+          <input type="email" id="fromEmail" name="from_email" placeholder="Email Address" required />
+        </div>
+        <select id="interest" name="interest">
+          <option value="">I'm interested in…</option>
+          <option>Premium Plants</option>
+          <option>Handcrafted Products</option>
+          <option>Seed Stationery</option>
+          <option>Sustainable Solutions</option>
+          <option>Partnership</option>
+        </select>
+        <textarea id="message" name="message" rows="4" placeholder="Your message…"></textarea>
+        <button type="submit" class="btn-primary" id="submitBtn">Send Message 🌱</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h2>VERDANTIA</h2>
+        <p>Sowing seeds of sustainability, one handcrafted product at a time.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#">Premium Plants</a></li>
+          <li><a href="#">Handcrafted Items</a></li>
+          <li><a href="#">Seed Stationery</a></li>
+          <li><a href="#">Sustainable Solutions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Verdantia by Beej Craft. Made with 💚 for the planet.</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
